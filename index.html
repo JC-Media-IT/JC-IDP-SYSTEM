@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <!-- ป้องกัน Clickjacking และควบคุมการส่งข้อมูล Referrer -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบ Fee Reminder คณะวารสารศาสตร์และสื่อสารมวลชน</title>
+
+  <link rel="icon" href="https://quota.jc.tu.ac.th/images/jc_logo.png" type="image/png">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- FontAwesome (Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  
+  <!-- Google Fonts: Noto Sans Thai -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+    }
+    body {
+      font-family: "Noto Sans Thai", sans-serif;
+      background-color: #f8f9fa;
+      padding-top: 80px; 
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+     .bg-theme { background-color: #743d88; }
+    .text-theme { color: #743d88; }
+    .btn-theme {
+      background-color: #743d88;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    .btn-theme:hover {
+      background-color: #5a2d6b;
+      color: white;
+      transform: translateY(-2px);
+    }
+     /* Hero Banner */
+    .hero-section {
+      background: linear-gradient(135deg, #ffffff 0%, #f3e9f7 100%);
+      border-left: 6px solid #743d88;
+      border-radius: 16px;
+    }
+
+    /* Navbar Styles */
+    .brand-container { display: flex; align-items: center; text-decoration: none; color: white; }
+    .brand-logo { width: 40px; margin-right: 10px; }
+    .brand-text h4 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    
+    /* Footer Link */
+    .footer-link {
+      color: #743d88;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .footer-link:hover {
+      color: #5a2d6b;
+      text-decoration: underline;
+    }
+
+    /* --- เพิ่ม CSS สำหรับส่วนหน้าแรก (หน้าแนะนำคณบดี) --- */
+    .dean-img-container {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #743d88, #b886cb); /* ไล่สีขอบให้ดูมีมิติ */
+      margin: 0 auto;
+    }
+
+    .dean-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+    }
+
+    .hero-card {
+      border-radius: 20px;
+      border: none;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-theme shadow fixed-top">
+    <div class="container-fluid px-3 px-lg-4"> 
+      <a class="brand-container me-auto" href="#">
+        <img src="https://quota.jc.tu.ac.th/images/jc_logo.png" alt="JC Logo" class="brand-logo">
+        <div class="brand-text">
+          <h4>ระบบการจัดทำข้อตกลงการปฏิบัติงานและแผนพัฒนารายบุคคล</h4>
+          <small>คณะวารสารศาสตร์และสื่อสารมวลชน</small>
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <!-- Main Content -->
+  <!-- Main Content -->
+  <!-- Main Content -->
+  <main class="container flex-grow-1 my-4 d-flex align-items-center justify-content-center">
+    <div class="row justify-content-center w-100">
+      <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+        <div class="card hero-card shadow-lg text-center p-4 p-md-5 bg-white">
+          <div class="card-body">
+            
+            <!-- ไอคอนสัญลักษณ์ประจำระบบ -->
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-4 shadow-sm" 
+                 style="width: 90px; height: 90px; background-color: #f3e9f7; color: #743d88;">
+              <i class="fas fa-file-signature fa-3x"></i>
+            </div>
+
+            <!-- ชื่อระบบ -->
+            <h3 class="fw-bold text-theme mb-2" style="line-height: 1.4;">
+              ระบบการจัดทำข้อตกลงการปฏิบัติงาน<br class="d-none d-sm-inline">และแผนพัฒนารายบุคคล
+            </h3>
+            <p class="text-muted fw-semibold mb-3">
+              คณะวารสารศาสตร์และสื่อสารมวลชน มหาวิทยาลัยธรรมศาสตร์
+            </p>
+
+            <hr class="my-4 opacity-25">
+
+            <!-- คำอธิบายการใช้งานสั้นๆ -->
+            <p class="text-secondary small mb-4 px-md-3">
+              ระบบสำหรับดาวน์โหลดเอกสารแบบฟอร์ม (Templates) จัดเก็บ และบริหารจัดการข้อมูลข้อตกลงการปฏิบัติงาน รวมถึงแผนพัฒนารายบุคคลแยกตามปีงบประมาณ
+            </p>
+
+            <!-- ปุ่มเข้าสู่ระบบ (ใช้ id="fee-reminder-btn" เพื่อให้เชื่อมกับ Script เดิมได้ทันที) -->
+            <div class="d-grid d-sm-inline-block">
+              <a href="#" id="fee-reminder-btn" class="btn btn-theme btn-lg rounded-pill px-5 py-3 fw-bold shadow">
+                <i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-white border-top mt-auto py-4">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start mb-2 mb-lg-0">
+          <p class="mb-0 text-muted small">
+            Copyright © 2026 <strong>Faculty of Journalism and Mass Communication</strong>,<br>
+            Thammasat University. All rights reserved.
+          </p>
+        </div>
+        <div class="col-lg-6 text-center text-lg-end">
+          <p class="mb-0 text-muted small">
+            Powered by 
+            <a href="https://jc.tu.ac.th/th/personnel/staff#committee_214" target="_blank" rel="noopener noreferrer" class="footer-link">
+              งานเทคโนโลยีดิจิทัลและการสื่อสาร
+            </a>
+          </p>
+          <p class="mb-0 text-muted small mt-2">
+            <span style="font-size: 0.9rem; color: #6c757d;">พบปัญหาการใช้งาน?: (Click ที่ไอคอน Line)</span><br>
+            <a href="https://line.me/R/ti/p/@dxx9496i?ts=01061636&oat_content=url" 
+               target="_top" 
+               class="text-decoration-none fw-bold"
+               style="color: #00B900;"> 
+               <i class="fab fa-line fa-lg"></i> แจ้งที่ Line OA: JC Service Center
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- 1. ฟังก์ชันตรวจจับอุปกรณ์เบื้องต้น ---
+    function isIOS() {
+      return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    }
+
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      return /FBAN|FBAV|Line/i.test(ua);
+    }
+
+    // --- 2. ตั้งค่าลิงก์สำหรับระบบ Fee Reminder ---
+    function setupMenuLinks() {
+      const feeBtn = document.getElementById('fee-reminder-btn');
+      // นำ GAS Link ที่คุณแนบมาใส่ที่นี่
+      const targetUrl = 'https://script.google.com/a/macros/jc.tu.ac.th/s/AKfycbzUMVrlpue35GZt6IIVmpKJdyXXhS7sySxmTz-PTvOUqrwO6yI_e9P6oxl0Uut5KcdWxw/exec';
+
+      // เช็คและบังคับเปิด Safari หากเป็น iOS + In-App Browser (เช่นเปิดจาก Line/Facebook)
+      if (isIOS() && isInAppBrowser()) {
+        if(feeBtn) feeBtn.href = 'x-safari-' + targetUrl;
+      } else {
+        if(feeBtn) feeBtn.href = targetUrl;
+      }
+    }
+
+    // --- 3. การทำงานเมื่อกดปุ่มเข้าสู่ระบบ (เพิ่มการตรวจสอบความปลอดภัยของ URL) ---
+    function handleMenuClick(e) {
+      e.preventDefault(); 
+      const targetUrl = this.getAttribute('href'); 
+
+      // ตรวจสอบว่าลิงก์ต้องเป็นของ Google Apps Script หรือ Safari Scheme ที่เรากำหนดเท่านั้น
+      const allowedPrefix1 = 'https://script.google.com/';
+      const allowedPrefix2 = 'x-safari-https://script.google.com/';
+
+      if (!targetUrl || (!targetUrl.startsWith(allowedPrefix1) && !targetUrl.startsWith(allowedPrefix2))) {
+        console.error("Blocked unauthorized redirect URL:", targetUrl);
+        return;
+      }
+
+      // แสดง Loading อนิเมชันด้วย SweetAlert2
+      Swal.fire({
+        title: 'กำลังพาท่านเข้าสู่ระบบ',
+        html: 'กรุณารอสักครู่...',
+        allowOutsideClick: false, 
+        allowEscapeKey: false,
+        color: '#743d88',
+        didOpen: () => {
+          Swal.showLoading(); 
+        }
+      });
+
+      // หน่วงเวลา 600ms แล้ว Redirect ไปที่ระบบ GAS
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 600);
+    }
+
+   // ผูก Event การคลิกให้กับปุ่ม Fee Reminder
+    const feeBtn = document.getElementById('fee-reminder-btn');
+    if(feeBtn) feeBtn.addEventListener('click', handleMenuClick);
+
+    // --- 4. จัดการเมื่อผู้ใช้กด Back กลับมาหน้านี้ (ปิด Loading) ---
+    window.addEventListener('pageshow', function(event) {
+      Swal.close(); 
+    });
+
+    // เรียกใช้งานเมื่อโหลดหน้าเว็บเสร็จ
+    document.addEventListener("DOMContentLoaded", () => {
+      setupMenuLinks();
+    });
+  </script>
+</body>
+</html>
